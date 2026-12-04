@@ -1,2 +1,35 @@
-# image-play-skill
-单字句号 · A photo styling skill for lightly graded photos and centered neon Chinese typography.
+# 单字句号
+
+把一张或多张照片做成轻暗调组图。每张照片保留原尺寸与构图，叠加一组居中的「字。」。
+
+## 在对话中使用
+
+将这个目录放入支持 Agent Skills 的宿主的技能目录，上传待处理照片后调用 `$image-play-skill`。可以让模型自动选字，也可以在请求里指定字、颜色或逐图对应关系。
+
+- 「用 $image-play-skill 做这三张，按上传顺序分别出图，帮我选字。」
+- 「第一张用冷和荧光青，第二张用食和柠檬黄，第三张用记和亮红。」
+- 「这组都用『静。』，照片只压暗一点。」
+
+默认照片按输入顺序逐张交付 PNG。粗黑汉字收窄至原字宽约 60%，搭配同色空心句号，整组居中。字高按照片短边计算，3:4 竖图约 16%，方图约 22%，4:3 横图约 25%。[16 色色板](references/visual-rules.md#荧光色板) 涵盖电光青、亮黄、正红、酸性绿等高饱和颜色。
+
+## 本地渲染
+
+脚本使用 Python 3.9+、Pillow 9.1+ 和包含中文的字体。优先使用宿主已有的 Python 与 Pillow。macOS 可使用系统黑体，其他环境可用 `--font` 传入已有的粗黑 CJK 字体文件。使用字体集合时还可传入 `--font-index`。
+
+在一个 JSON 文件中填入每张图的路径和字，并用 [清单格式](references/model-calls.md) 中的命令处理。路径可以是绝对路径，也可以相对于清单文件。自动选字由调用 Skill 的视觉模型完成，脚本读取清单并渲染。
+
+## 包内文件
+
+| 路径 | 用途 |
+| --- | --- |
+| [SKILL.md](SKILL.md) | 触发条件、执行、视觉要求和验收 |
+| [调色与参考图](references/visual-rules.md) | 八种照片场景的配色与排版案例 |
+| [模型调用与清单](references/model-calls.md) | 视觉输入、结构化输出、渲染命令 |
+| [执行案例](references/examples.md) | 单图、批量、修订与部分失败的示例 |
+| [scripts/render.py](scripts/render.py) | 单图或批量调色、精确排版与 PNG 导出 |
+| [素材说明](assets/README.md) | 存放自己有权使用的风格参考 |
+| [LICENSE](LICENSE) | 项目代码和文档的 MIT 授权 |
+
+## 授权
+
+项目原创的代码及文档使用 [MIT License](LICENSE)。用户提供的参考照片、第三方截图和字体各自适用原有权利与授权，其权利仍归原权利人。使用时可自行提供有权使用的照片和字体。
